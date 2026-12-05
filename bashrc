@@ -137,11 +137,19 @@ alias hshred='shred -vzn2 -s 32M' # for destroying headers
 alias ssh='ssh -o IdentityAgent=none'
 
 # apt
-alias aptu="sudo apt update && sudo apt upgrade"
-alias apti="sudo apt install"
-alias aptr="sudo apt remove"
-alias aptc="sudo apt clean && sudo apt autoremove"
-alias apts="apt-cache search"
+if [ -x /usr/bin/nala ]; then
+	alias aptu="sudo nala update && sudo nala upgrade"
+	alias apti="sudo nala install"
+	alias aptr="sudo nala remove"
+	alias aptc="sudo nala clean && sudo nala autoremove"
+	alias apts="nala search"
+else
+	alias aptu="sudo apt update && sudo apt upgrade"
+	alias apti="sudo apt install"
+	alias aptr="sudo apt remove"
+	alias aptc="sudo apt clean && sudo apt autoremove"
+	alias apts="apt-cache search"
+fi
 
 # git
 alias g="git"
